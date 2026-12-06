@@ -1,13 +1,611 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title></title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohammad Hossein Golbabaei — CV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cedar-dark: #3E5647;
+      --cedar-mid: #5E7767;
+      --cedar-soft: #E9EFEA;
+      --cream-bg: #FAF7F2;
+      --beige-card: #F0EAE0;
+      --border-sand: #DDD4C6;
+      --text-main: #262D28;
+      --text-muted: #566059;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #E6E0D5;
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 9.4pt;
+      line-height: 1.5;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Floating Print Action Bar */
+    .toolbar {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      z-index: 100;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-print {
+      background: var(--cedar-dark);
+      color: var(--cream-bg);
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(62, 86, 71, 0.25);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-print:hover {
+      background: #314539;
+      transform: translateY(-1px);
+    }
+
+    /* A4 Page Canvas */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 22px auto;
+      background-color: var(--cream-bg);
+      position: relative;
+      box-shadow: 0 12px 35px rgba(38, 45, 40, 0.12);
+      border-top: 6px solid var(--cedar-dark);
+      padding: 14mm 16mm 14mm 16mm;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Header */
+    .header {
+      background-color: var(--beige-card);
+      border: 1px solid var(--border-sand);
+      border-left: 4px solid var(--cedar-dark);
+      border-radius: 6px;
+      padding: 16px 20px;
+    }
+
+    .header h1 {
+      font-family: 'Cormorant Garamond', 'Georgia', 'Times New Roman', serif;
+      font-size: 26pt;
+      font-weight: 700;
+      color: var(--cedar-dark);
+      letter-spacing: 0.4px;
+      line-height: 1.1;
+    }
+
+    .header .subtitle {
+      margin-top: 4px;
+      font-size: 10pt;
+      font-weight: 500;
+      color: var(--cedar-mid);
+      letter-spacing: 0.3px;
+    }
+
+    .contact-grid {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-sand);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      font-size: 8.5pt;
+      color: var(--text-muted);
+    }
+
+    .contact-item a {
+      color: var(--cedar-dark);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .contact-item strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    /* Page 2 Mini Header */
+    .mini-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-sand);
+      color: var(--cedar-mid);
+      font-size: 8.5pt;
+    }
+
+    .mini-header .name {
+      font-family: 'Cormorant Garamond', 'Georgia', serif;
+      font-size: 13pt;
+      font-weight: 700;
+      color: var(--cedar-dark);
+    }
+
+    /* Section Structure */
+    section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    h2 {
+      font-family: 'Cormorant Garamond', 'Georgia', serif;
+      font-size: 14.5pt;
+      font-weight: 700;
+      color: var(--cedar-dark);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 1.5px solid var(--border-sand);
+      padding-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background-color: var(--cedar-dark);
+      border-radius: 50%;
+    }
+
+    .profile-text {
+      color: var(--text-main);
+      text-align: justify;
+      font-size: 9.3pt;
+    }
+
+    /* Entries */
+    .entry {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .entry + .entry {
+      margin-top: 6px;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .entry-title {
+      font-weight: 600;
+      font-size: 9.7pt;
+      color: var(--text-main);
+    }
+
+    .entry-date {
+      font-size: 8.5pt;
+      font-weight: 500;
+      color: var(--cedar-dark);
+      background: var(--cedar-soft);
+      padding: 1px 8px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .entry-org {
+      font-size: 9pt;
+      font-style: italic;
+      color: var(--cedar-mid);
+    }
+
+    .entry-list {
+      margin-left: 16px;
+      margin-top: 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .entry-list li {
+      color: var(--text-main);
+    }
+
+    .entry-list li::marker {
+      color: var(--cedar-mid);
+    }
+
+    /* Research Interests Grid */
+    .interests-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .interest-pill {
+      background-color: var(--beige-card);
+      border: 1px solid var(--border-sand);
+      border-left: 3px solid var(--cedar-mid);
+      border-radius: 5px;
+      padding: 7px 11px;
+      font-size: 9pt;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    /* Simple Bullet Blocks */
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .clean-list li {
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .clean-list li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--cedar-dark);
+      font-size: 9pt;
+    }
+
+    .clean-list a {
+      color: var(--cedar-dark);
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .muted-note {
+      font-size: 8.6pt;
+      font-style: italic;
+      color: var(--text-muted);
+      padding-left: 14px;
+    }
+
+    /* Skills Table-like Grid */
+    .skills-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .skill-row {
+      display: grid;
+      grid-template-columns: 165px 1fr;
+      gap: 10px;
+      padding: 6px 10px;
+      background-color: var(--beige-card);
+      border-radius: 5px;
+      border: 1px solid var(--border-sand);
+      align-items: baseline;
+    }
+
+    .skill-cat {
+      font-weight: 600;
+      font-size: 8.8pt;
+      color: var(--cedar-dark);
+    }
+
+    .skill-items {
+      font-size: 8.9pt;
+      color: var(--text-main);
+    }
+
+    /* Coursework */
+    .course-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .course-group + .course-group {
+      margin-top: 4px;
+    }
+
+    .course-label {
+      font-size: 9pt;
+      font-weight: 600;
+      color: var(--cedar-dark);
+    }
+
+    .course-text {
+      font-size: 8.8pt;
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    /* References Grid */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .ref-card {
+      background-color: var(--beige-card);
+      border: 1px solid var(--border-sand);
+      border-top: 3px solid var(--cedar-dark);
+      border-radius: 5px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .ref-name {
+      font-weight: 600;
+      font-size: 9.2pt;
+      color: var(--cedar-dark);
+    }
+
+    .ref-role {
+      font-size: 8.2pt;
+      color: var(--text-main);
+      line-height: 1.38;
+    }
+
+    .ref-email {
+      margin-top: 4px;
+      font-size: 8pt;
+      color: var(--cedar-mid);
+      font-weight: 500;
+      word-break: break-all;
+    }
+
+    /* Print Settings */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: none;
+      }
+
+      .toolbar {
+        display: none;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+        width: 210mm;
+        height: 297mm;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .page:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
 </head>
 <body>
-    <p>
-        It works
-    </p>
+
+  <div class="toolbar">
+    <button class="btn-print" onclick="window.print()">Save as PDF</button>
+  </div>
+
+  <!-- PAGE 1 -->
+  <div class="page">
+    <header class="header">
+      <h1>Mohammad Hossein Golbabaei</h1>
+      <div class="subtitle">M.Sc. in Artificial Intelligence &nbsp;|&nbsp; Computer Engineer &amp; Applied AI Developer</div>
+      <div class="contact-grid">
+        <div class="contact-item"><strong>Academic:</strong> <a href="mailto:m.golbabaeighara@ec.iut.ac.ir">m.golbabaeighara@ec.iut.ac.ir</a></div>
+        <div class="contact-item"><strong>Personal:</strong> <a href="mailto:cm.w.mhg@gmail.com">cm.w.mhg@gmail.com</a></div>
+        <div class="contact-item"><strong>GitHub:</strong> <a href="https://github.com/MatWay143" target="_blank">github.com/MatWay143</a></div>
+        <div class="contact-item"><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/mohammad-h-golbabaei-3b022134a/" target="_blank">mohammad-h-golbabaei</a></div>
+        <div class="contact-item"><strong>Portfolio:</strong> <a href="https://github.com/MatWay143/portfolio/blob/main/index.html" target="_blank">Portfolio Repository</a></div>
+      </div>
+    </header>
+
+    <section>
+      <h2>Profile</h2>
+      <p class="profile-text">
+        M.Sc. student in Artificial Intelligence at Isfahan University of Technology (IUT) with a B.Sc. in Software Engineering. Applied AI developer and computer engineer with a versatile technical background spanning machine learning, optimization, software and web development, Linux systems, networking fundamentals, and 3D/multimedia tools. Focused on bridging theoretical AI and optimization methods with practical, modular engineering solutions.
+      </p>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">M.Sc. in Computer Engineering — Artificial Intelligence</div>
+          <div class="entry-date">2025 – Present</div>
+        </div>
+        <div class="entry-org">Isfahan University of Technology (IUT), Isfahan, Iran</div>
+        <ul class="entry-list">
+          <li><strong>GPA:</strong> 3.06 / 4.0 (15.29 / 20)</li>
+          <li><strong>Thesis:</strong> <em>Delay-Aware Safe Multi-Agent Reinforcement Learning with Control Barrier Functions for Response-Time and Energy Optimization in Connected Autonomous Vehicles</em></li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">B.Sc. in Computer Engineering — Software Engineering</div>
+          <div class="entry-date">2022 – 2025</div>
+        </div>
+        <div class="entry-org">Islamic Azad University, Qa'emshahr Branch, Iran</div>
+        <ul class="entry-list">
+          <li><strong>GPA:</strong> 3.75 / 4.0 (18.77 / 20)</li>
+          <li><strong>Final Project:</strong> <em>3D Face Reconstruction from 2D Face Images for Biometric Authentication</em></li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Research Interests</h2>
+      <div class="interests-grid">
+        <div class="interest-pill">Nature-Inspired &amp; Evolutionary Optimization</div>
+        <div class="interest-pill">Agent-Based Behavioral &amp; World Simulation</div>
+        <div class="interest-pill">Graph-Based Linking of Heterogeneous Information</div>
+        <div class="interest-pill">Neural Processing Modulation &amp; Neuro-Prosthetic Interfaces</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Research Experience</h2>
+      <ul class="clean-list">
+        <li>
+          <strong>Confidential Research Directions (Under Development)</strong> — Exploring multiple undisclosed research avenues across optimization, simulation, neural systems, autonomous systems, and centralized architectures prior to formal filing and publication.
+        </li>
+        <li>
+          <strong>Research Assistant</strong> <em>(Supervised by Dr. Seyed Asgary Ghasempouri)</em> — Assisted with research tasks and data collection for ongoing academic projects.
+        </li>
+        <li>
+          <strong>Independent Researcher</strong> — Conducted research on <em>Optimization of 3D Face Reconstruction from 2D Face Images for Biometric Authentication</em>.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <ul class="clean-list">
+        <li>
+          <strong>R-tickle: Academic Paper Auto-Downloader</strong> — Browser extension designed for batch searching and downloading open-access research articles.
+          (<a href="https://addons.mozilla.org/en-US/firefox/addon/r-tickle-paper-auto-downloader/" target="_blank">Firefox Add-ons</a>)
+        </li>
+        <li>
+          <strong>Thesis Simulation Environment (In Progress)</strong> — Custom simulation environment for evaluating delay-aware safe multi-agent reinforcement learning in connected autonomous vehicles.
+        </li>
+      </ul>
+      <div class="muted-note">Additional software applications, browser extensions, and AI models currently under active development.</div>
+    </section>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page">
+    <div class="mini-header">
+      <span class="name">Mohammad Hossein Golbabaei</span>
+      <span>Curriculum Vitae — Page 2</span>
+    </div>
+
+    <section>
+      <h2>Professional Experience</h2>
+      <ul class="clean-list">
+        <li>
+          <strong>Freelance Software &amp; Web Developer</strong> — Designed and developed custom web and mobile applications.
+        </li>
+        <li>
+          <strong>Freelance Simulation &amp; 3D Modeling</strong> — Built a simulation environment in Unity; performed 3D modeling and design using Blender and Autodesk 3ds Max.
+        </li>
+        <li>
+          <strong>Freelance Accounting &amp; General Operations</strong> — Handled accounting tasks and non-programming technical operations.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Teaching &amp; Academic Experience</h2>
+      <ul class="clean-list">
+        <li>
+          <strong>Teaching Assistant</strong> <em>(Supervised by Dr. Maedeh Mo'tameni)</em> — Conducted problem-solving and troubleshooting sessions for General Mathematics I &amp; II.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-row">
+          <div class="skill-cat">Programming Languages</div>
+          <div class="skill-items">Python, C, C++, C#, Java, Dart, JavaScript, GoLang, PHP, SQL, HTML/CSS</div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">AI, ML &amp; Optimization</div>
+          <div class="skill-items">PyTorch, TensorFlow, Scikit-learn, Gymnasium, CVX (Convex Optimization), OpenCV, Pillow, NumPy, SciPy, Pandas, Matplotlib</div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">Frameworks &amp; Web</div>
+          <div class="skill-items">Flutter, React, Node.js, Angular, Ruby, Flask</div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">Systems, DevOps &amp; Tools</div>
+          <div class="skill-items">Linux (Arch / EndeavourOS), Git, Docker, Zsh / Bash, MATLAB, Android Studio, MS SQL Server, XAMPP / LAMP</div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">3D &amp; Multimedia</div>
+          <div class="skill-items">Unity, Blender, Autodesk 3ds Max, Adobe Premiere, Adobe Illustrator, Adobe Photoshop, Canva</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Relevant Coursework</h2>
+      <div class="course-group">
+        <div class="course-label">AI &amp; Machine Learning</div>
+        <div class="course-text">
+          Machine Learning (ML), Deep Learning (DL), Neural Networks (NN), Reinforcement Learning (RL), Large Language Models (LLM), Natural Language Processing (NLP), Computer Vision (CV), Image Processing, Multi-Agent Systems (MAS), Evolutionary Computation, Fuzzy Methods and Systems, Advanced Data Mining, Statistical Pattern Recognition, Probabilistic Graph Models
+        </div>
+      </div>
+      <div class="course-group">
+        <div class="course-label">Optimization &amp; Theory</div>
+        <div class="course-text">
+          Convex Optimization, Game Theory, Information Theory, Algorithm Design, Data Structures, Theory of Languages and Machines
+        </div>
+      </div>
+      <div class="course-group">
+        <div class="course-label">Systems, Networks &amp; Security</div>
+        <div class="course-text">
+          Operating Systems, Computer Networks, Secure Computing, Database, Computer Architecture, Logic Circuits, Microprocessor &amp; Assembly Language, Compiler Design Principles, Integration of Enterprise Applications, Advanced Multimedia Systems, Electrical Circuits
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>References</h2>
+      <div class="ref-grid">
+        <div class="ref-card">
+          <div class="ref-name">Dr. Maryam Zekri</div>
+          <div class="ref-role">Associate Professor &amp; Department Chair, Control Engineering<br />Isfahan University of Technology (IUT)</div>
+          <div class="ref-email">mzekri@iut.ac.ir</div>
+        </div>
+        <div class="ref-card">
+          <div class="ref-name">Dr. Hamed Jalaly Bidgoly</div>
+          <div class="ref-role">Assistant Professor, Control Engineering<br />Isfahan University of Technology (IUT)</div>
+          <div class="ref-email">jalaly.hamed@iut.ac.ir</div>
+        </div>
+        <div class="ref-card">
+          <div class="ref-name">Prof. Mofid Gorji</div>
+          <div class="ref-role">Professor of Mechanical Engineering<br />Babol Noshirvani University of Technology</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
 </body>
 </html>
